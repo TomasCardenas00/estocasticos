@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar que existe index.html
+        run: test -f index.html
+
+      - name: Validar HTML
+        run: npx --yes html-validate@8 index.html
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar numpy
+        run: pip install numpy
+
+      - name: Ejecutar el modelo matemático
+        run: python algoritmo.py 5
