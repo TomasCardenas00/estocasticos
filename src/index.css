@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'katex/dist/katex.min.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource/jetbrains-mono/400.css';
+
+/*
+ * Tema único oscuro de OncoMarkov. Los nombres de variables son los que usan
+ * los componentes de shadcn/ui; los valores son la paleta del proyecto.
+ * Si cambias un color aquí, actualiza también src/theme.ts.
+ */
+:root {
+  --radius: 0.75rem;
+
+  --background: #0c1320;
+  --foreground: #e2e8f0;
+  --card: #182434;
+  --card-foreground: #e2e8f0;
+  --popover: #152030;
+  --popover-foreground: #e2e8f0;
+  --primary: #59cbb7;
+  --primary-foreground: #0c1320;
+  --secondary: #152030;
+  --secondary-foreground: #e2e8f0;
+  --muted: #152030;
+  --muted-foreground: #94a3b8;
+  --accent: #1f2d40;
+  --accent-foreground: #e2e8f0;
+  --destructive: #ec817e;
+  --border: #293649;
+  --input: #293649;
+  --ring: #59cbb7;
+
+  --panel: #152030;
+  --reference: #59cbb7;
+  --variant: #ec817e;
+
+  --chart-1: #59cbb7;
+  --chart-2: #ec817e;
+  --chart-3: #8ea6f5;
+  --chart-4: #f2c46d;
+  --chart-5: #b38df0;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-panel: var(--panel);
+  --color-reference: var(--reference);
+  --color-variant: var(--variant);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}

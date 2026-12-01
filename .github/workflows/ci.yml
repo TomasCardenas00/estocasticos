@@ -10,18 +10,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verificar que existe index.html
-        run: test -f index.html
-
-      - name: Validar HTML
-        run: npx --yes html-validate@8 index.html
-
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: lts/*
+          cache: npm
 
-      - name: Instalar numpy
-        run: pip install numpy
+      - name: Instalar dependencias
+        run: npm ci
 
-      - name: Ejecutar el modelo matemático
-        run: python algoritmo.py 5
+      - name: Lint
+        run: npm run lint
+
+      - name: Formato
+        run: npm run format:check
+
+      - name: Pruebas (incluye comparación con algoritmo.py)
+        run: npm run test
+
+      - name: Build
+        run: npm run build
